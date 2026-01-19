@@ -17,26 +17,25 @@ function Square({ value, onSquareClick }: SquareProps) {
   );
 }
 
-type BoardProps = {
-  xIsNext: boolean;
-  squares: Squares;
-  onPlay: (nextSquares: Squares) => void;
-};
+function Board() {
+  // TODO: Initialize state for squares (array of 9 null values)
+  const [squares, setSquares] = useState<Squares>(Array(9).fill(null));
+  
+  // TODO: Initialize state to track whose turn it is (X goes first)
+  const [xIsNext, setXIsNext] = useState<boolean>(true);
 
-function Board({ xIsNext, squares, onPlay }: BoardProps) {
   function handleClick(i: number) {
     // TODO: Implement square click handler
     // - Check if the game is already won or if the square is already filled
     // - If valid, create a new squares array with the current player's mark
-    // - Call onPlay with the new squares array
+    // - Update the squares state with the new array
+    // - Toggle the xIsNext state to switch turns
   }
 
   // TODO: Calculate the winner using the calculateWinner function
   const winner = null; // Replace with calculateWinner(squares)
   
-  // TODO: Set the status message
-  // - If there's a winner, display "Winner: X" or "Winner: O"
-  // - Otherwise, display "Next player: X" or "Next player: O"
+
   const status: string = 'Next player: X'; // Replace with proper status logic
 
   return (
@@ -65,26 +64,10 @@ function Board({ xIsNext, squares, onPlay }: BoardProps) {
 }
 
 export default function Game() {
-  // TODO: Initialize state for squares (array of 9 null values)
-  const [squares, setSquares] = useState<Squares>(Array(9).fill(null));
-  
-  // TODO: Initialize state to track whose turn it is (X goes first)
-  const [xIsNext, setXIsNext] = useState<boolean>(true);
-
-  function handlePlay(nextSquares: Squares) {
-    // TODO: Implement play handler
-    // - Update the squares state with the new squares array
-    // - Toggle the xIsNext state to switch turns
-  }
-
   return (
     <div className="game">
       <div className="game-board">
-        <Board
-          xIsNext={xIsNext}
-          squares={squares}
-          onPlay={handlePlay}
-        />
+        <Board />
       </div>
     </div>
   );
