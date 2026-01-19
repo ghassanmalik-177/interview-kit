@@ -92,9 +92,6 @@ export default function Game() {
 
 function calculateWinner(squares: Squares): Player | null {
   // TODO: Implement winner calculation logic
-  // - Define all possible winning lines (rows, columns, diagonals)
-  // - Check if any line has three matching non-null values
-  // - Return the winning player ('X' or 'O') if found, otherwise return null
   
   // Hint: Winning lines are:
   // Rows: [0,1,2], [3,4,5], [6,7,8]
